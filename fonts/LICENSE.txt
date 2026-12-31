@@ -1,0 +1,2 @@
+outfit-latin.woff2: Outfit by The Outfit Project Authors, SIL Open Font License 1.1 (latin subset of the variable font, from @fontsource-variable/outfit, unchanged).
+License text: https://openfontlicense.org/open-font-license-official-text/

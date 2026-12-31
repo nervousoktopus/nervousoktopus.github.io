@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nervous Oktopus · A small game studio from India</title>
+<meta name="description" content="Nervous Oktopus is a small independent game studio from India. Fun is serious business. We’re very worried. Our first game is Hullskull, real-time pirate ship duels for Android.">
+<meta name="theme-color" content="#FFF4E6">
+<link rel="canonical" href="https://nervousoktopus.github.io/">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nervous Oktopus">
+<meta property="og:title" content="Nervous Oktopus">
+<meta property="og:description" content="A small independent game studio from India. Fun is serious business. We’re very worried.">
+<meta property="og:url" content="https://nervousoktopus.github.io/">
+<meta property="og:image" content="https://nervousoktopus.github.io/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Nervous Oktopus logo: a worried coral octopus with a sweat drop, biting one tentacle">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@nervousoktopus">
+<link rel="preload" href="fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Outfit: SIL Open Font License 1.1, see fonts/LICENSE.txt. Served from this site. */
+@font-face{font-family:Outfit;font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/outfit-latin.woff2) format("woff2")}
+:root{color-scheme:light;--ink:#14121F;--coral:#FF6B5E;--cream:#FFF4E6;--yellow:#FFC94A;--soft:#5B5160;--card:#FFE9D2}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 1.0625rem/1.55 Outfit,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+img,video,svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{line-height:1.1;margin:0}
+h2{font-size:clamp(1.75rem,6vw,2.6rem);font-weight:800;letter-spacing:-.01em}
+p{margin:0}
+.wrap{width:min(100% - 2.5rem,62rem);margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:1rem;top:-4rem;background:var(--ink);color:var(--cream);padding:.6rem 1rem;border-radius:.6rem;z-index:9}
+.skip:focus{top:1rem}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.dark :focus-visible{outline-color:var(--yellow)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:3.1rem;padding:.7rem 1.5rem;border-radius:999px;border:3px solid var(--ink);font:700 1.05rem/1 Outfit,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}
+.btn-main{background:var(--coral);color:var(--ink);box-shadow:0 5px 0 var(--ink)}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--ink)}
+.btn-main:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
+.btn-yellow{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+.btn-line{background:transparent;color:var(--cream);border-color:var(--cream)}
+.btn-yellow:hover,.btn-line:hover{transform:translateY(-2px)}
+.btn svg{width:1.1em;height:1.1em}
+
+/* 1. Top */
+.hero{padding:2.25rem 0 3.25rem;text-align:center;overflow:hidden}
+.hero .wrap{display:grid;justify-items:center;gap:1.1rem}
+.octo{position:relative;border:0;padding:0;background:none;cursor:pointer;width:min(60vw,270px);-webkit-tap-highlight-color:transparent;touch-action:manipulation;border-radius:40%}
+.octo svg{width:100%;height:auto;overflow:visible}
+.octo .pupil,.octo .brow,.octo .eye,.octo .drop{transform-box:fill-box;transform-origin:center}
+.octo .pupil,.octo .brow,.octo .brows,.octo .eye{transition:transform .18s ease}
+.octo .drop{opacity:0}
+.octo.panic .pupil{transform:scale(.42)}
+.octo.panic .brows{transform:translateY(-34px)}
+.octo.panic .brow-l{transform:rotate(-12deg)}
+.octo.panic .brow-r{transform:rotate(14deg)}
+.octo.panic .eye{transform:scale(1.1)}
+.octo.panic .drop{opacity:1}
+.bubble{position:absolute;left:50%;top:-.4rem;transform:translate(-50%,-100%);background:var(--ink);color:var(--cream);font-weight:700;font-size:.95rem;line-height:1.2;padding:.45rem .8rem;border-radius:.8rem;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s}
+.bubble::after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-7px;border:7px solid transparent;border-bottom:0;border-top-color:var(--ink)}
+.octo.panic .bubble{opacity:1}
+@media (prefers-reduced-motion:no-preference){
+  .octo.panic svg{animation:shake .5s linear 2}
+  .octo.panic .drop-1{animation:fly1 1s ease-out both}
+  .octo.panic .drop-2{animation:fly2 1s ease-out both}
+  .octo.panic .drop-3{animation:fly3 1s ease-out both}
+  .octo .eye.blink{transform:scaleY(.08);transition:transform .07s}
+}
+@keyframes shake{0%,100%{transform:translate(0,0) rotate(0)}12%{transform:translate(-6px,2px) rotate(-3deg)}25%{transform:translate(6px,-2px) rotate(3deg)}37%{transform:translate(-5px,-1px) rotate(-2deg)}50%{transform:translate(5px,2px) rotate(2deg)}62%{transform:translate(-4px,1px) rotate(-2deg)}75%{transform:translate(4px,-1px) rotate(1deg)}87%{transform:translate(-2px,0) rotate(-1deg)}}
+@keyframes fly1{0%{transform:translate(0,0) scale(.4);opacity:0}20%{opacity:1}100%{transform:translate(-120px,-90px) scale(1);opacity:0}}
+@keyframes fly2{0%{transform:translate(0,0) scale(.4);opacity:0}20%{opacity:1}100%{transform:translate(110px,-130px) scale(1);opacity:0}}
+@keyframes fly3{0%{transform:translate(0,0) scale(.4);opacity:0}20%{opacity:1}100%{transform:translate(150px,40px) scale(.9);opacity:0}}
+.hero-text{display:grid;justify-items:center;gap:1.1rem}
+.wordmark{width:min(74vw,360px);margin:0}
+.wordmark img{width:100%;height:auto}
+.tagline{font-size:clamp(1.2rem,4.8vw,1.5rem);font-weight:500;max-width:22ch}
+.hint{font-size:.9rem;color:var(--soft);margin-top:-.4rem}
+@media (min-width:52rem){
+  .hero{padding:4.5rem 0 5rem;text-align:left}
+  .hero .wrap{grid-template-columns:auto minmax(0,1fr);justify-items:start;align-items:center;column-gap:3.5rem}
+  .hero-text{justify-items:start}
+  .octo{width:330px}
+  .wordmark{width:430px}
+  .tagline{max-width:none}
+}
+
+/* 2. Our game */
+.game{background:var(--ink);color:var(--cream);padding:3.5rem 0}
+.eyebrow{font-size:.85rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--yellow);margin-bottom:.9rem}
+.game-grid{display:grid;gap:2rem;justify-items:center;text-align:center}
+.hs-logo{width:min(100%,360px);margin:0 auto 1rem;-webkit-mask-image:radial-gradient(ellipse 72% 70% at 50% 48%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 72% 70% at 50% 48%,#000 62%,transparent 100%)}
+.game-text p{font-size:1.1rem;max-width:34ch;margin-inline:auto}
+.game-text p+p{margin-top:.6rem}
+.btns{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;margin-top:1.6rem}
+.phone{width:min(64vw,250px);aspect-ratio:360/780;border-radius:26px;border:7px solid #2C2840;background:#0B3A6B;overflow:hidden;box-shadow:0 0 0 2px #3A3552,0 18px 40px rgba(0,0,0,.45)}
+.phone video{width:100%;height:100%;object-fit:cover}
+.caption{font-size:.9rem;color:#CFC6BD;margin-top:.7rem}
+@media (min-width:52rem){
+  .game{padding:5rem 0}
+  .game-grid{grid-template-columns:1fr auto;text-align:left;align-items:center;justify-items:start;column-gap:4rem}
+  .hs-logo{margin-left:-1rem}
+  .game-text p{margin-inline:0}
+  .btns{justify-content:flex-start}
+  .phone{width:270px}
+}
+
+/* 3. Worries */
+.worries{padding:3.5rem 0}
+.worries h2{max-width:16ch}
+.worries .sub{color:var(--soft);margin-top:.5rem;font-size:1.05rem}
+.worries ol{list-style:none;padding:0;margin:1.8rem 0 0;display:grid;gap:.9rem;counter-reset:w}
+.worries li{counter-increment:w;position:relative;background:var(--card);border:3px solid var(--ink);border-radius:1.1rem;padding:1rem 1.1rem 1rem 3.6rem;font-size:1.08rem;font-weight:500;box-shadow:0 4px 0 var(--ink)}
+.worries li::before{content:counter(w);position:absolute;left:.9rem;top:.85rem;width:2rem;height:2rem;display:grid;place-items:center;font-weight:800;font-size:.95rem;background:var(--yellow);border:3px solid var(--ink);border-radius:50%}
+.worries code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:var(--cream);border:2px solid var(--ink);border-radius:.4rem;padding:0 .3rem;word-break:break-all}
+@media (prefers-reduced-motion:no-preference){
+  .worries li{transition:transform .2s ease}
+  .worries li:nth-child(odd):hover{transform:rotate(-1deg)}
+  .worries li:nth-child(even):hover{transform:rotate(1deg)}
+}
+@media (min-width:52rem){
+  .worries{padding:5rem 0}
+  .worries ol{grid-template-columns:1fr 1fr}
+  .worries li:last-child{grid-column:1 / -1}
+}
+
+/* 4. Contact */
+.contact{padding:3.25rem 0 3.5rem;background:var(--coral)}
+.contact p{margin-top:.6rem;font-size:1.1rem;max-width:40ch}
+.links{list-style:none;padding:0;margin:1.6rem 0 0;display:grid;gap:.75rem}
+.links a{display:flex;align-items:center;gap:.8rem;min-height:3.3rem;padding:.6rem 1.1rem;background:var(--cream);border:3px solid var(--ink);border-radius:1rem;text-decoration:none;font-weight:600;font-size:1.05rem;box-shadow:0 4px 0 var(--ink);overflow-wrap:anywhere}
+.links a:hover{transform:translateY(-2px)}
+.links svg{flex:none;width:1.5rem;height:1.5rem}
+.links small{display:block;font-size:.8rem;font-weight:500;color:var(--soft)}
+@media (min-width:52rem){.links{grid-template-columns:repeat(3,1fr)}}
+
+/* 5. Footer */
+footer{background:var(--ink);color:var(--cream);padding:1.6rem 0;font-size:.95rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;justify-content:space-between}
+footer a{color:var(--yellow)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<main id="main">
+  <!-- 1. Top -->
+  <header class="hero">
+    <div class="wrap">
+      <button class="octo" id="octo" type="button" aria-label="Poke the octopus">
+        <span class="bubble" id="bubble" aria-live="polite"></span>
+        <svg viewBox="0 0 1149 1084" width="1149" height="1084" aria-hidden="true" focusable="false">
+          <image href="img/octopus-body.webp" width="1149" height="1084"/>
+          <g class="drops" fill="#FFC94A" stroke="#14121F" stroke-width="22" stroke-linejoin="round">
+            <path class="drop drop-1" d="M170 150c-34 48-52 82-52 108a52 52 0 0 0 104 0c0-26-18-60-52-108z"/>
+            <path class="drop drop-2" d="M560 60c-30 42-46 72-46 95a46 46 0 0 0 92 0c0-23-16-53-46-95z"/>
+            <path class="drop drop-3" d="M1010 380c-28 40-43 68-43 90a43 43 0 0 0 86 0c0-22-15-50-43-90z"/>
+          </g>
+          <g class="brows" fill="none" stroke="#14121F" stroke-width="33" stroke-linecap="round">
+            <path class="brow brow-l" d="M264 292Q360.5 216 419 260"/>
+            <path class="brow brow-r" d="M716 265Q790.5 319.5 867 310"/>
+          </g>
+          <g class="eye" id="eyeL">
+            <circle cx="350" cy="507" r="136" fill="#FFF4E6"/>
+            <g class="look" transform="translate(65 7)"><ellipse class="pupil" cx="350" cy="507" rx="58" ry="66" fill="#14121F"/></g>
+            <circle cx="350" cy="507" r="136" fill="none" stroke="#14121F" stroke-width="34"/>
+          </g>
+          <g class="eye" id="eyeR">
+            <circle cx="805" cy="507" r="136" fill="#FFF4E6"/>
+            <g class="look" transform="translate(65 7)"><ellipse class="pupil" cx="805" cy="507" rx="58" ry="66" fill="#14121F"/></g>
+            <circle cx="805" cy="507" r="136" fill="none" stroke="#14121F" stroke-width="34"/>
+          </g>
+        </svg>
+      </button>
+      <div class="hero-text">
+      <h1 class="wordmark"><img src="img/wordmark.webp" width="800" height="320" alt="Nervous Oktopus"></h1>
+      <p class="tagline">Fun is serious business. We’re very worried.</p>
+      <a class="btn btn-main" href="#hullskull">Meet Hullskull</a>
+      <p class="hint" aria-hidden="true">Psst. Try poking the octopus.</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. Our game -->
+  <section class="game dark" id="hullskull" aria-labelledby="game-title">
+    <div class="wrap game-grid">
+      <div class="game-text">
+        <p class="eyebrow">Our first game</p>
+        <h2 id="game-title"><img class="hs-logo" src="img/hullskull-logo.webp" width="480" height="331" alt="Hullskull" loading="lazy" decoding="async"></h2>
+        <p>Hullskull is real-time pirate ship duels in pixel art, made for Android.</p>
+        <p>The closed test opens soon, and you can sign up now to play it before everyone else.</p>
+        <div class="btns">
+          <a class="btn btn-yellow" href="hullskull/">See the game</a>
+          <a class="btn btn-line" href="https://tally.so/r/gb5gKJ" target="_blank" rel="noopener">Join the test<span class="sr-only"> (opens in a new tab)</span></a>
+        </div>
+      </div>
+      <figure style="margin:0">
+        <div class="phone">
+          <video id="clip" muted playsinline loop controls preload="none" width="360" height="780"
+                 poster="media/hullskull-duel-poster.webp"
+                 aria-label="Hullskull gameplay: a white-sailed ship and a red-sailed ship trade cannon fire between small islands">
+            <source src="media/hullskull-duel.mp4" type="video/mp4">
+          </video>
+        </div>
+        <figcaption class="caption">A duel on the open sea, straight from the game.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 3. Worries -->
+  <section class="worries" aria-labelledby="worry-title">
+    <div class="wrap">
+      <h2 id="worry-title">Things the octopus is worried about</h2>
+      <p class="sub">Somebody has to. That way the games turn out right.</p>
+      <ol>
+        <li>That someone out there will find the one bug we didn't.</li>
+        <li>That the cannon sound is too loud. Or too quiet. Or a bit smug.</li>
+        <li>That “one last playtest” was not, in fact, the last one.</li>
+        <li>That the boss is too hard and too easy, somehow at the same time.</li>
+        <li>That the build we shipped is called <code>final_FINAL_v3_really.apk</code>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 4. Contact -->
+  <section class="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <h2 id="contact-title">Say hello</h2>
+      <p>We're a small independent game studio from India. Write to us, and the octopus will worry about the perfect reply.</p>
+      <ul class="links">
+        <li><a href="mailto:nervousoktopus@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>
+          <span><small>Email</small>nervousoktopus@gmail.com</span></a></li>
+        <li><a href="https://www.instagram.com/nervousoktopus/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg>
+          <span><small>Instagram</small>@nervousoktopus<span class="sr-only"> (opens in a new tab)</span></span></a></li>
+        <li><a href="https://x.com/nervousoktopus" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 4l14 16M19 4 5 20"/></svg>
+          <span><small>X</small>@nervousoktopus<span class="sr-only"> (opens in a new tab)</span></span></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<!-- 5. Footer -->
+<footer>
+  <div class="wrap">
+    <p>© 2026 Nervous Oktopus</p>
+    <p><a href="hullskull/privacy.html">Hullskull privacy policy</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var octo = document.getElementById('octo');
+  var svg = octo.querySelector('svg');
+  var bubble = document.getElementById('bubble');
+  var eyes = [
+    {g: document.querySelector('#eyeL .look'), el: document.getElementById('eyeL'), cx: 350, cy: 507, x: 65, y: 7, tx: 65, ty: 7},
+    {g: document.querySelector('#eyeR .look'), el: document.getElementById('eyeR'), cx: 805, cy: 507, x: 65, y: 7, tx: 65, ty: 7}
+  ];
+  var MAX = 62, raf = 0;
+
+  /* 1. The eyes follow the finger or the mouse */
+  function aim(px, py){
+    var r = svg.getBoundingClientRect(), s = r.width / 1149;
+    if (!s) return;
+    eyes.forEach(function(e){
+      var dx = (px - (r.left + e.cx * s)) / s, dy = (py - (r.top + e.cy * s)) / s;
+      var d = Math.sqrt(dx*dx + dy*dy) || 1, m = Math.min(MAX, d / 4);
+      e.tx = dx / d * m; e.ty = dy / d * m;
+    });
+    if (!raf) raf = requestAnimationFrame(step);
+  }
+  function step(){
+    raf = 0;
+    var k = reduce.matches ? 1 : 0.3, moving = false;
+    eyes.forEach(function(e){
+      e.x += (e.tx - e.x) * k; e.y += (e.ty - e.y) * k;
+      if (Math.abs(e.tx - e.x) > .3 || Math.abs(e.ty - e.y) > .3) moving = true;
+      e.g.setAttribute('transform', 'translate(' + e.x.toFixed(1) + ' ' + e.y.toFixed(1) + ')');
+    });
+    if (moving) raf = requestAnimationFrame(step);
+  }
+  window.addEventListener('pointermove', function(ev){ aim(ev.clientX, ev.clientY); }, {passive: true});
+  window.addEventListener('pointerdown', function(ev){ aim(ev.clientX, ev.clientY); }, {passive: true});
+  window.addEventListener('touchmove', function(ev){ var t = ev.touches[0]; if (t) aim(t.clientX, t.clientY); }, {passive: true});
+
+  /* Tapped: it panics for a second */
+  var lines = ['Did I save?!', 'Was that a bug?!', 'Who touched the build?!', 'Is the build on fire?!', 'Too many arms, not enough hands!'];
+  var n = 0, timer = 0;
+  octo.addEventListener('click', function(){
+    clearTimeout(timer);
+    octo.classList.remove('panic');
+    void octo.offsetWidth;
+    bubble.textContent = lines[n++ % lines.length];
+    octo.classList.add('panic');
+    timer = setTimeout(function(){ octo.classList.remove('panic'); }, 1100);
+  });
+
+  /* A blink now and then */
+  (function blink(){
+    setTimeout(function(){
+      if (!reduce.matches && !octo.classList.contains('panic') && !document.hidden) {
+        eyes.forEach(function(e){ e.el.classList.add('blink'); });
+        setTimeout(function(){ eyes.forEach(function(e){ e.el.classList.remove('blink'); }); }, 140);
+      }
+      blink();
+    }, 2800 + Math.random() * 3500);
+  })();
+
+  /* 2. The clip plays by itself (muted, with controls) only when it is on screen, motion is welcome and data saving is off */
+  var clip = document.getElementById('clip');
+  var save = navigator.connection && navigator.connection.saveData;
+  if (clip && 'IntersectionObserver' in window && !reduce.matches && !save) {
+    var ours = false;
+    new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) { if (!clip.dataset.stopped) clip.play().catch(function(){}); }
+        else if (!clip.paused) { ours = true; clip.pause(); }
+      });
+    }, {threshold: 0.35}).observe(clip);
+    /* Someone who pauses it keeps it paused */
+    clip.addEventListener('pause', function(){ if (ours) { ours = false; } else { clip.dataset.stopped = '1'; } });
+    clip.addEventListener('play', function(){ delete clip.dataset.stopped; });
+  }
+})();
+</script>
+</body>
+</html>
